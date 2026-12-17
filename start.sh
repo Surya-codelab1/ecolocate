@@ -1,24 +1,40 @@
 ﻿
 #!/bin/bash
+
 set -e
 
-echo "===> Clearing cached config..."
+cd /var/www/html
+
+echo "===================================="
+echo "       ECOLOCATE STARTING"
+echo "===================================="
+
+# Clear old Laravel configuration
+echo "===> Clearing config..."
 php artisan config:clear
 
-echo "===> Caching fresh config..."
+# Cache fresh configuration
+echo "===> Caching config..."
 php artisan config:cache
 
-echo "===> Checking PostgreSQL connection..."
+# Check database connection
+echo "===> Checking database connection..."
 php artisan migrate:status
 
+# Run database migrations
 echo "===> Running database migrations..."
 php artisan migrate --force
 
+# Create storage symbolic link
 echo "===> Linking storage..."
 php artisan storage:link || true
 
-echo "===> Starting queue worker in background..."
+# Start queue worker in background
+echo "===> Starting queue worker..."
 php artisan queue:work --tries=3 &
 
-echo "===> Starting web server..."
-exec php artisan serve --host=0.0.0.0 --port="${PORT:-10000}"
+# Start Laravel web server
+echo "===> Starting Laravel server..."
+exec php artisan serve \
+    --host=0.0.0.0 \
+    --port="${PORT:-10000}"
