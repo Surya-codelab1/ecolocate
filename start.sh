@@ -8,6 +8,9 @@ php artisan config:clear
 echo "===> Caching fresh config..."
 php artisan config:cache
 
+echo "===> Checking PostgreSQL connection..."
+php artisan migrate:status
+
 echo "===> Running database migrations..."
 php artisan migrate --force
 
