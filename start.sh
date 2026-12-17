@@ -25,6 +25,10 @@ php artisan migrate:status
 echo "===> Running database migrations..."
 php artisan migrate --force
 
+# Seed admin, cities and devices
+echo "===> Seeding database..."
+php artisan db:seed --force
+
 # Create storage symbolic link
 echo "===> Linking storage..."
 php artisan storage:link || true
